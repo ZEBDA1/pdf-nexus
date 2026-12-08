@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { bounded } from '../utils/browser';
+import { bounded, fileSchemeAccessAllowed } from '../utils/browser';
 import { registerWebOpening } from './webOpening';
 export const openingPermissions: chrome.permissions.Permissions = {
   permissions: ['webRequest'],
@@ -169,7 +169,7 @@ export async function openLocalPdfTab(tabId: number, raw: string) {
   if (url.protocol !== 'file:' || url.host || !/\.pdf$/i.test(url.pathname)) return;
   if (
     !(await chrome.permissions.contains({ origins: ['file:///*'] })) ||
-    !(await chrome.extension.isAllowedFileSchemeAccess())
+    !(await fileSchemeAccessAllowed())
   )
     return;
   await chrome.tabs.update(tabId, {
@@ -202,7 +202,7 @@ export async function fetchPdfUrl(raw: string, signal: AbortSignal) {
     throw new Error(
       'Activez l’ouverture des PDF web dans les paramètres, ou téléchargez le fichier et ouvrez-le manuellement.',
     );
-  if (local && !(await chrome.extension.isAllowedFileSchemeAccess()))
+  if (local && !(await fileSchemeAccessAllowed()))
     throw new Error(
       'Activez « Autoriser l’accès aux URL de fichiers » dans les détails de PDF Nexus.',
     );

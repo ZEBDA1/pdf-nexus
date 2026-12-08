@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "build:firefox": "npm run build && node scripts/firefox.mjs",
     "assets": "node scripts/assets.mjs",
     "build": "tsc --noEmit && vite build && node scripts/audit-remote-code.mjs && node scripts/package.mjs && node scripts/audit-store-package.mjs",
     "test": "vitest run",

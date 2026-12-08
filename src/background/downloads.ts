@@ -1,3 +1,5 @@
+import { fileSchemeAccessAllowed } from '../utils/browser';
+
 /** Only completed, safe PDFs from outside Nexus are opened. No download is removed or retried. */
 export function shouldOpenDownload(item: chrome.downloads.DownloadItem, extensionId: string) {
   return (
@@ -30,7 +32,7 @@ export async function openDownloadedPdf(rawId: string, signal: AbortSignal) {
   const [item] = await chrome.downloads.search({ id: Number(rawId) });
   if (!item || !shouldOpenDownload(item, chrome.runtime.id))
     throw new Error('Ce téléchargement PDF n’est pas disponible.');
-  if (!(await chrome.extension.isAllowedFileSchemeAccess()))
+  if (!(await fileSchemeAccessAllowed()))
     throw new Error(
       'Dans les détails de PDF Nexus sur chrome://extensions ou edge://extensions, activez « Autoriser l’accès aux URL de fichiers », puis rechargez cet onglet. Vous pouvez aussi choisir le PDF avec « Ouvrir un PDF ».',
     );
