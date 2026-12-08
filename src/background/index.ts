@@ -45,8 +45,9 @@ chrome.runtime.onInstalled.addListener((details) => {
   void openingTask(restoreAutomaticOpening).catch(() => {});
   if (details.reason === 'install')
     void chrome.tabs.create({ url: chrome.runtime.getURL('editor.html#setup') });
-  void chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
-  void chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
+  // Chrome-only: Firefox already restricts storage to extension contexts.
+  void chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' });
+  void chrome.storage.session.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' });
 });
 chrome.runtime.onStartup.addListener(() => {
   void openingTask(restoreAutomaticOpening).catch(() => {});

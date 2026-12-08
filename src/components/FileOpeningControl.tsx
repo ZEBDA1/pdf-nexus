@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { t } from '../i18n';
 import { setAutomaticDownloads, setLocalOpening } from '../background/opening';
 import { errorMessage } from '../utils/files';
+import { fileSchemeAccessAllowed } from '../utils/browser';
 import { Button } from './ui';
 
 export function FileOpeningControl({ kind }: { kind: 'local' | 'downloads' }) {
@@ -18,7 +19,7 @@ export function FileOpeningControl({ kind }: { kind: 'local' | 'downloads' }) {
         origins: ['file:///*'],
         ...(kind === 'downloads' ? { permissions: ['downloads'] } : {}),
       }),
-      chrome.extension.isAllowedFileSchemeAccess(),
+      fileSchemeAccessAllowed(),
     ]);
     return { wanted: !!saved[key], granted, allowed };
   }
